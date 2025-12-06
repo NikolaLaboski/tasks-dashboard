@@ -1,16 +1,107 @@
-# React + Vite
+# Tasks Dashboard (Kanban Board)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean and minimal **tasks dashboard / mini Trello-style app** built with **React** and **Tailwind CSS**.  
+The app lets you create tasks, move them between columns (`New`, `In Progress`, `Done`), edit them, and delete them.  
+All data is stored in **localStorage**, so the board is preserved between page reloads.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
 
-## React Compiler
+- **React** (Vite)
+- **Tailwind CSS**
+- **localStorage** for persistence
+- JavaScript (no TypeScript)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📊 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- ➕ **Create tasks** with title and optional description  
+- 📌 Tasks organized in three columns:
+  - `New`
+  - `In Progress`
+  - `Done`
+- ✏️ **Edit task** title/description  
+- 🗑️ **Delete task**  
+- 🔁 **Change status** (move task between columns)  
+- 💾 **Persistent state** via `localStorage` – your tasks stay after refresh  
+- 🎨 Responsive, modern UI with a light/soft color palette (different од SaaS Dashboard)
+
+---
+
+## 🧪 Demo
+
+
+
+🔗 **Live Demo:** https://tasks-dashboard01.netlify.app/
+
+
+---
+
+## 🛠️ Getting Started
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/NikolaLaboski/tasks-dashboard.git
+cd tasks-dashboard
+2️⃣ Install dependencies
+bash
+Copy code
+npm install
+3️⃣ Run the app in development mode
+bash
+Copy code
+npm run dev
+Open your browser at:
+
+http://localhost:5173
+
+(or the port that Vite prints in the terminal)
+
+📦 Build for production
+
+npm run build
+npm run preview
+📂 Project Structure
+
+tasks-dashboard/
+  README.md
+  package.json
+  vite.config.js
+  index.html
+  src/
+    main.jsx        # React entry point
+    App.jsx         # Main dashboard layout and logic
+    index.css       # Tailwind + custom styles
+💾 Data Model
+Tasks are stored in localStorage under the key:
+
+text
+Copy code
+"tasks-dashboard"
+Each task looks like:
+
+
+{
+  "id": "uuid-or-timestamp",
+  "title": "Task title",
+  "description": "Optional details",
+  "status": "new | in-progress | done",
+  "createdAt": "2025-12-06T10:30:00.000Z"
+}
+🔮 Possible Improvements i should make in the near future
+
+Drag & drop between columns
+
+Filters by status / search by title
+
+Due dates & priority levels
+
+Backend API (Node + PostgreSQL) instead of localStorage
+
+👤 Author
+Nikolche Laboski
+Fullstack Developer (React, Node.js, SQL)
+GitHub: https://github.com/NikolaLaboski
